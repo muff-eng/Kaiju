@@ -21,7 +21,7 @@ h1{color:#e33;letter-spacing:4px;margin:0}
 const T=THREE,$=i=>document.getElementById(i),R=Math.random,rr=(a,b)=>a+R()*(b-a),PI=Math.PI,cl=(v,a,b)=>Math.max(a,Math.min(b,v)),wrap=a=>Math.atan2(Math.sin(a),Math.cos(a));
 const N=64,SP=32,HF=N*SP/2;
 const DF={Easy:{prep:90,bud:140,m:.7},Normal:{prep:60,bud:100,m:1},Hard:{prep:30,bud:70,m:1.5}};
-const FM=[0,{sc:8,hp:400,sp:30,xp:60,n:'Form 1 | Submerged'},{sc:16,hp:900,sp:24,xp:120,n:'Form 2 | Landfall'},{sc:30,hp:1800,sp:34,xp:400,n:'Form 3 | Bipedal'},{sc:46,hp:5000,sp:48,xp:1e9,n:'Form 4 | Final'}];
+const FM=[0,{sc:8,hp:650,sp:30,xp:60,n:'Form 1 | Submerged'},{sc:16,hp:1500,sp:24,xp:120,n:'Form 2 | Landfall'},{sc:30,hp:3000,sp:34,xp:400,n:'Form 3 | Bipedal'},{sc:46,hp:8000,sp:48,xp:1e9,n:'Form 4 | Final'}];
 const UD={tank:{hp:120,d:20,cd:2.5,rg:330,sp:9,c:0x4a5a3a},jet:{hp:50,d:45,cd:4,rg:520,sp:0,c:0x8899aa},sam:{hp:150,d:90,cd:5,rg:650,sp:0,c:0x556655},ship:{hp:400,d:70,cd:3.5,rg:720,sp:6,c:0x667788}};
 let side=1,kid='shin',df='Normal',U,B,strat='coast',G,scene,cam,ren,bb=[],tot=0,pts=6,sun,fill,sky,ocean;
 const PR=[];const dm=new T.Object3D(),col=new T.Color(),ZM=new T.Matrix4().makeScale(0,0,0);
@@ -590,7 +590,7 @@ const ry=c.ax?(c.d>0?PI/2:-PI/2):(c.d>0?0:PI);setI(CARM,i,x,.3,z,1,1,1,ry);CARL.
 function exCars(x,z,r){for(let i=0;i<CARS.length;i++){const c=CARS[i];if(!c.a)continue;const cx=c.ax?c.s:c.l,cz=c.ax?c.l:c.s;if(Math.hypot(cx-x,cz-z)<r){c.a=0;CARM.setMatrixAt(i,ZM);CARL.setMatrixAt(i,ZM);fire(cx,2,cz,3,.4)}}}
 
 /* ================= GAME ================= */
-function setForm(f){const k=G.k,kr=kid=='kro',o=kr?{sc:34,hp:3600,sp:30,n:'Kronos Titan'}:FM[f],r=k.hp?k.hp/k.mh:1,old=k.g;
+function setForm(f){const k=G.k,kr=kid=='kro',o=kr?{sc:34,hp:5400,sp:30,n:'Kronos Titan'}:FM[f],r=k.hp?k.hp/k.mh:1,old=k.g;
 k.f=f;k.o=o;k.sc=o.sc;k.mh=o.hp*G.hm;k.hp=k.mh*(old?.5+r*.5:1);
 k.g=kr?kronos():f==1?shinEel():f==2?shinCrawler():shinBiped(f);k.rig=k.g.userData.rig;const M=k.rig.M;
 M.skin.bumpScale=M.rig.bumpScale=M.plate.bumpScale=o.sc*.018;M.skin.emissiveIntensity=M.rig.emissiveIntensity=kr?1.5:f==4?2.2:f==3?.45:0;
@@ -614,20 +614,20 @@ addEventListener('mousemove',e=>{if(G&&(document.pointerLockElement||G.drag)){G.
 
 function start(){if(!ren)init();const d=DF[df];if(!side)kid=R()<.6?'shin':'kro';
 G={t:0,u:[],keys:{},cy:side?0:PI,cp:.35,det:false,sp:1,sm:side?1+.1*U.spd:.8,prep:d.prep,hm:side?1.6*(1+.15*U.hp):d.m,mm:side?d.m:1,pow:side?1+.15*U.pow:1,reg:side?2+U.reg*3:2,cd:[0,0,0,0],st:{art:B.art,air:B.air,coag:B.coag},dest:0,tot,later:[],fx:[],kills:0,shake:0,cam:new T.Vector3(0,220,-760),wave:30,rd:0,morph:null,wr:[],burn:[],marks:[]};
-G.k={x:0,z:kid=='kro'&&side?-1100:-1300,yaw:0,hp:0,mh:1,xp:0,heat:100,cd:0,cd2:0,sw:0,stun:0,bt:0,bc:3};
+G.k={x:0,z:kid=='kro'&&side?-1100:-1300,yaw:0,hp:0,mh:1,xp:0,heat:100,cd:0,cd2:0,cd3:0,spew:0,sw:0,stun:0,bt:0,bc:3};
 setForm(kid=='kro'?3:1);
 const bg=new T.CylinderGeometry(1,1,1,14,1,true).rotateX(PI/2).translate(0,0,.5),bm=(c,o)=>new T.MeshBasicMaterial({color:c,transparent:true,opacity:o,blending:T.AdditiveBlending,depthWrite:false,side:T.DoubleSide});
 G.beam=new T.Group();G.beam.add(new T.Mesh(bg,bm(0xf4e0ff,1)));const bo=new T.Mesh(bg,bm(0x8a30ff,.5));bo.scale.set(2.4,2.4,1);G.beam.add(bo);const b3=new T.Mesh(bg,bm(0x5010c0,.25));b3.scale.set(4.5,4.5,1);G.beam.add(b3);G.beam.visible=false;scene.add(G.beam);
 G.db=[];
-G.bl=new T.PointLight(0xa050ff,0,900,1);scene.add(G.bl);
+G.bl=new T.PointLight(0xa050ff,0,900,1);scene.add(G.bl);G.bfm=bfMesh();G.al=0;G.dr=[];G.tw=[];if(side&&kid=='shin'){for(let i=0;i<8;i++)G.dr.push(mkDrum());for(let i=0;i<7;i++)G.tw.push(mkTrawler())}
 const put=t=>{let x,z;if(t=='ship'){x=rr(-800,800);z=rr(-1250,-1120)}else if(t=='jet'){x=rr(-300,300);z=rr(-300,300)}else if(side||strat=='rand'){x=rr(-900,900);z=rr(-800,900)}else if(strat=='coast'){x=rr(-900,900);z=rr(-980,-760)}else if(strat=='depth'){const a=rr(0,2*PI);x=Math.cos(a)*500;z=Math.max(-900,Math.sin(a)*500)}else{const q=[[-500,200],[500,100],[0,600]][R()*3|0];x=q[0]+rr(-120,120);z=q[1]+rr(-120,120)}spawn(t,x,z)};
 const n=(t,v)=>{for(let i=0;i<v;i++)put(t)};
 if(side){const m=d.m;n('tank',Math.round(12*m));n('jet',Math.round(4*m));n('sam',Math.round(4*m));n('ship',Math.round(4*m))}else{n('tank',B.tank*3+2);n('jet',B.jet*2+2);n('sam',B.sam);n('ship',B.ship)}
-say(side?'WASD move | Mouse look (click to lock) | LMB tail sweep | RMB or Space breath/slam | F evolve | P pause':'WASD fly | Q/E down/up | Shift fast | Keys 1 2 3 strikes | T speed | P pause',9000)}
+say(side?'WASD move | Mouse look (click to lock) | LMB tail sweep | RMB or Space breath/slam/Blood Flood | Shift dash (Form 1) | F evolve | P pause':'WASD fly | Q/E down/up | Shift fast | Keys 1 2 3 strikes | T speed | P pause',9000)}
 
 function spawn(t,x,z){const o=UD[t],u=spawnModel(t),g=u.g;
 const s=side?[G.mm,.7*Math.sqrt(G.mm),1]:{depth:[1.4,1,1],ambush:[1,1.3,1],coast:[1,1,1.25]}[strat]||[1,1,1],vy=t=='ship'?(R()<.5?PI/2:-PI/2):R()*6.28;
-Object.assign(u,{t,x,z,y:t=='jet'?150:0,hp:o.hp*s[0],d:o.d*s[1],rg:o.rg*s[2],cd:rr(0,3),a:rr(0,6.28),yaw:vy,vy,py:vy,rc:0,wo:0,sd:R()*9});g.position.set(x,u.y,z);g.rotation.y=vy;G.u.push(u);scene.add(g)}
+Object.assign(u,{t,x,z,y:t=='jet'?150:0,hp:o.hp*s[0],d:o.d*s[1],rg:o.rg*s[2],cd:rr(0,3),a:rr(0,6.28),yaw:vy,vy,py:vy,rc:0,wo:0,sd:R()*9});u.mh=u.hp;g.position.set(x,u.y,z);g.rotation.y=vy;G.u.push(u);scene.add(g)}
 function destroyB(b){const m=BM[b.ty];m.setMatrixAt(b.ii,ZM);m.instanceMatrix.needsUpdate=true;for(const[mm,i]of b.rd){mm.setMatrixAt(i,ZM);mm.instanceMatrix.needsUpdate=true}
 if(STU.count<tot){const i=STU.count++;setI(STU,i,b.x,0,b.z,b.w*rr(.85,1),Math.max(4,b.h*rr(.12,.4)),b.w*rr(.85,1),0);STU.setColorAt(i,col.setRGB(.2,.18,.17));STU.instanceMatrix.needsUpdate=STU.instanceColor.needsUpdate=true}
 if(RUB.count<tot){const i=RUB.count++,rs=b.w*rr(1.2,1.6);setI(RUB,i,b.x+rr(-3,3),.3,b.z+rr(-3,3),rs,Math.min(rs*.7,b.h*.15+5),rs,R()*6);RUB.setColorAt(i,col.setRGB(1,1,1).multiplyScalar(rr(.7,1.05)));RUB.instanceMatrix.needsUpdate=RUB.instanceColor.needsUpdate=true}
@@ -656,17 +656,20 @@ if(kid=='shin'){const w=tm<60?2:tm<130?3:4;if(k.f<w){setForm(w);say('Kaiju evolv
 let t=null,bd=500;for(const u of G.u)if(u.t!='jet'){const d=Math.hypot(u.x-k.x,u.z-k.z);if(d<bd){bd=d;t=u}}
 const dx=(t?t.x:0)-k.x,dz=(t?t.z:0)-k.z,d=Math.hypot(dx,dz)||1;o.mx=dx/d;o.mz=dz/d;o.aim=Math.atan2(dx,dz);
 if(t&&d<k.sc*1.1)o.sw=1;if(kid=='kro'&&t&&d<170)o.sl=1;
+if(kid=='shin'&&k.f==3&&k.cd3<=0&&k.hp>k.mh*.45){let c=0;for(const u of G.u)if((u.t=='tank'||u.t=='sam')&&Math.hypot(u.x-k.x,u.z-k.z)<200)c++;if(c>=3)o.bf=1}
 if(k.f==4){k.bc-=dt;if(k.bt>0){k.bt-=dt;o.fire=1}else if(k.bc<=0&&t&&d<380){k.bt=3;k.bc=7}}
 return o}
 function kupd(dt){const k=G.k,K_=G.keys;k.cd-=dt;k.cd2-=dt;k.stun-=dt;k.sw-=dt;k.hp=Math.min(k.mh,k.hp+(G.reg+k.mh*.003)*dt);
-if(side&&kid=='shin'&&k.f==1)k.xp+=dt;
+k.cd3-=dt;k.spew-=dt;if(side&&kid=='shin'&&k.f==1)k.xp+=dt*.4;
 let o={};if(side){const fx=Math.sin(G.cy),fz=Math.cos(G.cy);let x=0,z=0;if(K_.KeyW){x+=fx;z+=fz}if(K_.KeyS){x-=fx;z-=fz}if(K_.KeyD){x-=fz;z+=fx}if(K_.KeyA){x+=fz;z-=fx}const l=Math.hypot(x,z);if(l){o.mx=x/l;o.mz=z/l}o.aim=G.cy;o.fire=K_.Space||G.rm;o.sw=G.atk;o.sl=G.rm;G.atk=0}else o=ai(dt);
 const st=k.stun>0;let mv=false,br=false;
-if(!st&&(o.mx||o.mz)){mv=true;const sp=k.o.sp*G.sm;k.x+=o.mx*sp*dt;k.z+=o.mz*sp*dt;if(!(o.fire&&k.f==4))k.yaw+=wrap(Math.atan2(o.mx,o.mz)-k.yaw)*Math.min(1,dt*4)}
+const dash=side&&k.f==1&&K_.ShiftLeft&&k.heat>4&&(o.mx||o.mz);k.dash=dash;if(dash)k.heat-=40*dt;
+if(!st&&(o.mx||o.mz)){mv=true;const sp=k.o.sp*G.sm*(dash?2.3:1);k.x+=o.mx*sp*dt;k.z+=o.mz*sp*dt;if(!(o.fire&&k.f==4))k.yaw+=wrap(Math.atan2(o.mx,o.mz)-k.yaw)*Math.min(1,dt*4)}
 if(!st&&o.fire&&k.f==4&&(k.heat>2||!side)){br=true;k.yaw+=wrap(o.aim-k.yaw)*Math.min(1,dt*3);k.heat-=30*dt;G.det=true;const fx=Math.sin(k.yaw),fz=Math.cos(k.yaw);
 for(let d=20;d<=400;d+=14)hit(k.x+fx*d,k.z+fz*d,16,9000*G.pow*dt);
 for(const u of G.u){const a=u.x-k.x,b=u.z-k.z,t=a*fx+b*fz;if(t>0&&t<400&&Math.abs(a*fz-b*fx)<24)u.hp-=900*G.pow*dt}}
 else k.heat=Math.min(100,k.heat+12*dt);
+if(!st&&kid=='shin'&&k.f==3&&(side?o.fire:o.bf)&&k.cd3<=0&&!G.bf){if(k.hp>k.mh*.25)bloodFlood();else if(side&&!k.bfw){say('Too weak for Blood Flood (needs 25% HP)');k.bfw=1;later(2,()=>k.bfw=0)}}
 const fx=Math.sin(k.yaw),fz=Math.cos(k.yaw);
 if(!st&&o.sw&&k.cd<=0){k.cd=.9;k.sw=.35;const cx=k.x+fx*k.sc*.7,cz=k.z+fz*k.sc*.7;hit(cx,cz,k.sc*.9,99999);for(const u of G.u)if(u.t!='jet'&&Math.hypot(u.x-cx,u.z-cz)<k.sc*1.1)u.hp-=400*G.pow;G.shake=Math.min(1,G.shake+.3);boom(cx,3,cz,20,[.5,.5,.5]);dust(cx,cz,k.sc*.8,10)}
 if(!st&&kid=='kro'&&o.sl&&k.cd2<=0){k.cd2=6;hit(k.x,k.z,170,99999);for(const u of G.u)if(u.t!='jet'&&Math.hypot(u.x-k.x,u.z-k.z)<180)u.hp-=500*G.pow;G.shake=1;
@@ -678,7 +681,7 @@ k.g.visible=!!side||G.t>=G.prep-10;
 let ms=1,mo=0;const M=G.morph;if(M){M.t+=dt;ms=1-.4*Math.exp(-M.t*3.5)*Math.cos(M.t*9);mo=Math.max(0,1-M.t/1.5);if(M.o){M.o.scale.setScalar(M.s0*Math.max(.01,1-M.t*1.7));M.o.position.copy(k.g.position);if(M.t>.55){disposeK(M.o);M.o=null}}
 if(M.t<1.3)for(let i=0;i<3;i++)SM.emit(k.x+rr(-1,1)*k.sc,rr(0,1.5)*k.sc,k.z+rr(-1,1)*k.sc,rr(-8,8),rr(8,20),rr(-8,8),rr(1.5,3),k.sc*.3,k.sc*.9,.85,.82,.8,-2,.5,.6);if(M.t>2.5)G.morph=null}
 k.g.scale.setScalar(k.sc*ms);k.g.position.set(k.x,k.f==1?-k.sc*.6:k.z<-1030?-k.sc*.15:0,k.z);k.g.rotation.y=k.yaw+(k.sw>0?Math.sin(k.sw/.35*PI)*1.3:0);
-const rig=k.rig;rig.anim(dt,{mv,spd:k.o.sp*G.sm,sc:k.sc,t:G.t,fire:br,stun:st,sw:k.sw>0?1-k.sw/.35:-1,sl:6-k.cd2,morph:mo});k.g.updateMatrixWorld(true);
+const rig=k.rig;rig.anim(dt,{mv,spd:k.o.sp*G.sm*(k.dash?2.3:1),sc:k.sc,t:G.t,fire:br||k.spew>0,stun:st,sw:k.sw>0?1-k.sw/.35:-1,sl:6-k.cd2,morph:mo});k.g.updateMatrixWorld(true);
 G.beam.visible=br;G.bl.intensity=0;for(const m of G.db)m.visible=false;
 if(br){rig.mz.getWorldPosition(TV);const e=TV2.set(k.x+fx*400,0,k.z+fz*400),w=k.sc*.055*(1+.18*Math.sin(G.t*47));G.beam.position.copy(TV);G.beam.lookAt(e);G.beam.scale.set(w,w,TV.distanceTo(e));G.beam.children[2].scale.set(4.5+Math.sin(G.t*23),4.5+Math.sin(G.t*23),1);
 G.bl.position.copy(TV);G.bl.intensity=4;flash(TV,k.sc*.6,.05,0xc080ff);fire(e.x,4,e.z,4,1.6,[.75,.4,1]);fire(e.x,4,e.z,2,2,null);if(R()<.5)smoke(e.x,6,e.z,1,1.5,1);
@@ -707,12 +710,12 @@ if(u.t=='jet'&&!w.dead){w.v.y-=40*dt;g.position.addScaledVector(w.v,dt);g.rotati
 if(w.t<20&&R()<dt*3)smoke(g.position.x,g.position.y+4,g.position.z,1,.6,1);if(w.t<6&&R()<dt*6)fire(g.position.x,g.position.y+3,g.position.z,1,.5)}
 G.wr=G.wr.filter(w=>{if(w.dead){rmW(w);return false}return true})}
 function uupd(dt){const k=G.k;let tm=0;
-if(!G.det&&k.f>1&&G.t>8){if(k.z>-1030){G.det=true;say('Kaiju sighted on landfall')}else if(G.u.some(u=>u.t=='ship'&&Math.hypot(u.x-k.x,u.z-k.z)<200)){G.det=true;say('Kaiju detected by naval sonar')}}
+if(!G.det&&k.f>1&&G.t>8){const lz=k.z>-1030,sn=!lz&&G.u.some(u=>u.t=='ship'&&Math.hypot(u.x-k.x,u.z-k.z)<200);if(lz||sn){if(side&&k.f==2){if(!G.mob){G.mob=G.t+35;say(lz?'Civilian sightings flood in | Military mobilizing...':'Sonar anomaly | Navy investigating...')}if(G.t>=G.mob){G.det=true;G.wave=Math.max(G.wave,G.t+40);say('Military response engaged')}}else{G.det=true;say(lz?'Kaiju sighted on landfall':'Kaiju detected by naval sonar')}}}
 for(const u of G.u){const o=UD[u.t],dx=k.x-u.x,dz=k.z-u.z,d=Math.hypot(dx,dz)||1;u.cd-=dt;let mv=0;
 if(u.t=='jet'){u.a+=dt*.4;const r=G.det?420:320,tx=(G.det?k.x:0)+Math.cos(u.a)*r,tz=(G.det?k.z:0)+Math.sin(u.a)*r,nx=u.x+(tx-u.x)*dt*1.5,nz=u.z+(tz-u.z)*dt*1.5;u.yaw=Math.atan2(nx-u.x,nz-u.z);u.x=nx;u.z=nz}
 else if(G.det&&o.sp&&d>u.rg*.7){mv=1;if(u.t=='ship'){u.x=cl(u.x+Math.sign(dx)*o.sp*dt,-900,900);u.yaw=dx>0?PI/2:-PI/2}else{u.x+=dx/d*o.sp*dt;u.z+=dz/d*o.sp*dt;u.yaw=Math.atan2(dx,dz);tm=1}}
 else if(G.det&&!o.sp)u.yaw=Math.atan2(dx,dz);
-if(G.det&&u.cd<=0&&d<u.rg+k.sc){u.cd=o.cd*rr(.8,1.2);u.mz.getWorldPosition(TV);shot(TV.x,TV.y,TV.z,u.d,u.t=='jet'?260:200,u.t=='tank'||(u.t=='ship'&&R()<.5)?'s':'m');u.rc=1;flash(TV,u.t=='ship'?16:u.t=='tank'?10:7,.09);smoke(TV.x,TV.y,TV.z,u.t=='sam'?5:2,.4)}
+if(G.det&&u.cd<=0&&d<u.rg+k.sc){u.cd=o.cd*rr(.8,1.2)*(side&&k.f==2?1.7:1);u.mz.getWorldPosition(TV);shot(TV.x,TV.y,TV.z,u.d,u.t=='jet'?260:200,u.t=='tank'||(u.t=='ship'&&R()<.5)?'s':'m');u.rc=1;flash(TV,u.t=='ship'?16:u.t=='tank'?10:7,.09);smoke(TV.x,TV.y,TV.z,u.t=='sam'?5:2,.4)}
 vis(u,dt,mv,d)}
 if(tm)UM.tr.map.offset.x-=dt*1.4;
 G.u=G.u.filter(u=>{if(u.hp>0)return true;wreck(u);G.kills++;if(side)k.xp+=6;return false})}
@@ -729,20 +732,74 @@ else{const K_=G.keys,s=(K_.ShiftLeft?700:240)*G.rd,fx=Math.sin(G.cy),fz=Math.cos
 cam.position.set(c.x+rr(-sh,sh),c.y,c.z);cam.rotation.set(-G.cp,G.cy+PI,0)}
 sky.position.copy(cam.position);let tx=k.x,tz=k.z;if(!side){cam.getWorldDirection(TV);const t=TV.y<-.05?Math.min(700,-cam.position.y/TV.y):300;tx=cam.position.x+TV.x*t;tz=cam.position.z+TV.z*t}
 sun.target.position.set(tx,0,tz);sun.position.copy(sun.dir).multiplyScalar(1100).add(sun.target.position)}
-function wave(){G.wave=G.t+25;for(let i=0,n=Math.ceil((2+G.t/50)*G.mm);i<n;i++)spawn('tank',(R()<.5?-1:1)*1000,rr(-900,900));spawn('jet',0,0);say('Military reinforcements arriving')}
+function wave(){G.wave=G.t+(G.k.f==2?45:25);for(let i=0,n=Math.ceil((2+G.t/50)*G.mm);i<n;i++)spawn('tank',(R()<.5?-1:1)*1000,rr(-900,900));spawn('jet',0,0);say('Military reinforcements arriving')}
 function hud(){const k=G.k,p=(v,m,c)=>`<div class=bar><i style="width:${cl(v/m*100,0,100)}%;background:${c}"></i></div>`;
 let h=`<b>${side?'KAIJU':'RESPONSE'}</b> | ${df} | ${k.o.n} | Destroyed ${G.dest/G.tot*100|0}% ${side?'(goal 70%)':'(limit 60%)'}<br>Kaiju HP ${p(k.hp,k.mh,'#e33')}`;
-if(side){h+=`Heat ${p(k.heat,100,'#c6f')}`;if(kid=='shin'&&k.f<4)h+=`Evolution ${p(k.xp,k.o.xp,'#4c8')}${k.xp>=k.o.xp?'<b>PRESS F TO EVOLVE</b><br>':''}`;h+=G.det?'Military ALERTED':(k.f==1?'Submerged | undetectable':'Unnoticed')}
+if(side){h+=`${k.f==1?'Stamina':'Heat'} ${p(k.heat,100,'#c6f')}`;if(kid=='shin'&&k.f<4)h+=`Evolution ${p(k.xp,k.o.xp,'#4c8')}${k.xp>=k.o.xp?'<b>PRESS F TO EVOLVE</b><br>':''}`;if(kid=='shin'&&k.f==3)h+=`Blood Flood ${k.cd3>0?'recharging '+Math.ceil(k.cd3)+'s':'<b>READY</b> (RMB/Space, costs 20% HP)'}<br>`;if(k.f==1&&!G.det)h+=`Sonar alert ${p(G.al,100,'#fa3')}Feed on glowing waste, capsize trawlers | Shift dash<br>`;h+=G.det?'Military ALERTED':G.mob?`Military mobilizing ${Math.max(0,G.mob-G.t)|0}s`:(k.f==1?'Submerged | avoid destroyer sonar':'Unnoticed')}
 else{h+=G.t<G.prep?`Kaiju lands in ${G.prep-G.t|0}s`:'Kaiju ashore';h+=`<br>[1] Artillery ${G.st.art} | [2] Airstrike ${G.st.air} | [3] Coagulant ${G.st.coag}${k.stun>0?' | KAIJU STUNNED':''}<br>Speed x${G.sp} (T)`}
 $('hud').innerHTML=h+`<br>Units ${G.u.length}`}
 function mmap(){const c=$('mm').getContext('2d'),fx=x=>(x+1300)/2600*160,fz=z=>(z+1600)/2650*200;c.clearRect(0,0,160,200);c.fillStyle='#123';c.fillRect(0,0,160,fz(-1030));c.fillStyle='#444';c.fillRect(fx(-HF),fz(-1030),fx(HF)-fx(-HF),fz(1030)-fz(-1030));
-for(const u of G.u){c.fillStyle='#4af';c.fillRect(fx(u.x)-1,fz(u.z)-1,3,3)}if(side||G.t>=G.prep-10){c.fillStyle='#f33';c.beginPath();c.arc(fx(G.k.x),fz(G.k.z),4,0,7);c.fill()}}
+for(const u of G.u){c.fillStyle='#4af';c.fillRect(fx(u.x)-1,fz(u.z)-1,3,3)}c.fillStyle='#6f6';for(const d of G.dr)if(d.on)c.fillRect(fx(d.x)-1,fz(d.z)-1,3,3);c.fillStyle='#ddd';for(const b of G.tw)if(!b.sk)c.fillRect(fx(b.x)-1,fz(b.z)-1,2,2);if(side||G.t>=G.prep-10){c.fillStyle='#f33';c.beginPath();c.arc(fx(G.k.x),fz(G.k.z),4,0,7);c.fill()}}
 function end(w){G.over=true;document.exitPointerLock();menu(w?'VICTORY':'DEFEAT',`City destroyed ${G.dest/G.tot*100|0}% | Units destroyed ${G.kills} | Time ${G.t|0}s`,[['PLAY AGAIN','location.reload()']])}
 function upd(dt){G.t+=dt;BU.uT.value=G.t;G.shake*=Math.pow(.05,dt);G.later=G.later.filter(e=>G.t<e.t||(e.f(),false));G.cd=G.cd.map(v=>Math.max(0,v-dt));
-kupd(dt);uupd(dt);pjupd(dt);fxupd(dt);wrUpd(dt);carUpd(dt);FX.upd(dt);SM.upd(dt);dbUpd(dt);flUpd(dt);
+kupd(dt);uupd(dt);pjupd(dt);fxupd(dt);wrUpd(dt);carUpd(dt);FX.upd(dt);SM.upd(dt);dbUpd(dt);flUpd(dt);bfUpd(dt);f1Upd(dt);
 if(side&&G.det&&G.t>G.wave&&G.u.length<70)wave();
 const r=G.dest/G.tot;if(!G.over){if(side&&r>=.7)end(1);if(!side&&r>=.6)end(0)}
 camu();hud();mmap()}
+/* ---------- BLOOD FLOOD (Form 3) ---------- */
+function bfMesh(){const m=new T.Mesh(new T.CircleGeometry(1,96).rotateX(-PI/2),new T.ShaderMaterial({transparent:true,depthWrite:false,side:T.DoubleSide,uniforms:{uT:BU.uT,uA:{value:0},uR:{value:1}},
+vertexShader:'varying vec2 vP;void main(){vP=position.xz;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+fragmentShader:`uniform float uT,uA,uR;varying vec2 vP;
+float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}
+void main(){float r=length(vP);if(r>1.)discard;vec2 q=vP*uR*.08;float t=uT;
+float a=n(q+vec2(t*.6,-t*.45))*.55+n(q*2.1-vec2(t*1.2,t*.7))*.3+n(q*5.3+t*1.7)*.15;
+vec2 c=q*1.7;vec2 ci=floor(c),cf=fract(c)-.5;float rb=h(ci),ph=fract(t*(.5+rb*.9)+rb*7.);
+float bub=smoothstep(.07,0.,abs(length(cf)-.4*ph))*step(.45,rb)*(1.-ph);float pop=smoothstep(.2,0.,length(cf))*step(.92,ph)*step(.45,rb);
+vec3 col=mix(vec3(.16,0.,.01),vec3(.58,.02,.03),a);col+=vec3(1.,.22,.04)*pow(a,5.)*2.2+vec3(1.,.45,.3)*(bub*.9+pop);
+float rim=smoothstep(.88,.97,r)*smoothstep(1.,.97,r);col+=vec3(1.,.25,.08)*rim*(.6+.4*sin(t*9.+atan(vP.y,vP.x)*14.));
+gl_FragColor=vec4(col,uA*(1.-smoothstep(.95,1.,r))*(.82+.18*a));}`}));m.visible=false;m.renderOrder=2;scene.add(m);return m}
+function bloodFlood(){const k=G.k;k.cd3=20;k.spew=1.8;dmgK(k.mh*.2);const w=k.z<-1030;G.bf={x:k.x,z:k.z,t:0,R:k.sc*7.5,w,id:G.t+.001,tk:0};
+const m=G.bfm;m.position.set(k.x,w?.4:1.3,k.z);m.scale.set(.01,1,.01);m.visible=true;m.material.uniforms.uR.value=G.bf.R;
+G.shake=1;flash(TV.set(k.x,k.sc*.8,k.z),k.sc*2,.3,0xff3020);say('BLOOD FLOOD | -20% HP');if(side)G.det=true}
+function bfUpd(dt){const f=G.bf,k=G.k;
+if(k.spew>0&&k.rig.mz){k.rig.mz.getWorldPosition(TV);const fx=Math.sin(k.yaw),fz=Math.cos(k.yaw);for(let i=0;i<6;i++){FX.emit(TV.x,TV.y,TV.z,fx*rr(10,45)+rr(-10,10),rr(-4,12),fz*rr(10,45)+rr(-10,10),rr(.6,1.1),k.sc*.06,k.sc*.2,.75,.05,.02,45,0);SM.emit(TV.x,TV.y,TV.z,fx*rr(8,35)+rr(-8,8),rr(-2,10),fz*rr(8,35)+rr(-8,8),rr(.8,1.4),k.sc*.08,k.sc*.25,.32,.01,.02,40,.2,.95)}
+for(const g of k.rig.gills)if(R()<.5){g.m.getWorldPosition(TV);SM.emit(TV.x,TV.y,TV.z,rr(-6,6),rr(-4,2),rr(-6,6),1,k.sc*.04,k.sc*.12,.35,.01,.02,30,.2,.95)}}
+if(!f)return;f.t+=dt;const gr=Math.min(1,f.t/2.4),cr=f.R*Math.max(.02,1-Math.pow(1-gr,2.2)),al=f.t<9?Math.min(1,f.t*3):Math.max(0,1-(f.t-9)/3),m=G.bfm;
+m.scale.set(cr,1,cr);m.material.uniforms.uA.value=al*.93;m.position.y=(f.w?.4:1.3)-(f.t>9?(f.t-9)*.4:0);
+for(let i=0;i<Math.ceil(5*al);i++){const a=R()*6.28,d=Math.sqrt(R())*cr,x=f.x+Math.cos(a)*d,z=f.z+Math.sin(a)*d;SM.emit(x,2,z,rr(-2,2),rr(5,13),rr(-2,2),rr(2,4),5,26,.78,.62,.62,-1,.3,.45);if(R()<.6)FX.emit(x,1.5,z,rr(-3,3),rr(5,14),rr(-3,3),rr(.4,.8),1.5,.5,1,.18,.05,30,0)}
+if(f.t<9){f.tk-=dt;if(f.tk<=0){f.tk=.2;const gi=Math.floor((f.x+HF)/SP),gj=Math.floor((f.z+HF)/SP),kk=Math.ceil(cr/SP)+1;
+for(let i=gi-kk;i<=gi+kk;i++)for(let j=gj-kk;j<=gj+kk;j++){if(i<0||j<0||i>=N||j>=N)continue;const b=bb[i*N+j];if(!b||b.hp<=0||b.bf===f.id||Math.hypot(b.x-f.x,b.z-f.z)>cr)continue;
+b.bf=f.id;b.hp=Math.max(1,b.hp*.3);const M=BM[b.ty];M.getColorAt(b.ii,col);col.r*=.72;col.g*=.42;col.b*=.4;M.setColorAt(b.ii,col);M.instanceColor.needsUpdate=true;if(side)k.xp+=b.h*.02;SM.emit(b.x,b.h*.3,b.z,0,rr(6,12),0,rr(3,5),b.w*.5,b.w*1.4,.8,.66,.66,-1,.2,.5)}
+exCars(f.x,f.z,cr);
+for(const u of G.u){const d=Math.hypot(u.x-f.x,u.z-f.z);if((u.t=='tank'||u.t=='sam')&&d<cr){u.hp=0;fire(u.x,2,u.z,4,.5,[1,.25,.1])}else if(u.t=='ship'&&f.w&&d<cr+40&&u.bf!==f.id){u.bf=f.id;u.hp-=u.mh*.55;u.body.rotation.z+=.06;smoke(u.x,6,u.z,6,1.2,1)}}}}
+if(f.t>=12){G.bf=null;m.visible=false}}
+/* ---------- FORM 1: feeding, trawlers, sonar ---------- */
+let DRG,TWG;
+function mkDrum(){if(!DRG){const p=PB();for(let i=0;i<3;i++){const a=i*2.1;p.add(gCyl(1.3,1.3,3.6,14),(c,x,y,z)=>{const yy=Math.abs(y);c.setHex(yy>1.65?0x2a2a20:Math.abs(yy-.6)<.12?0x3a3418:0xc89a14)},[Math.cos(a)*1.6,.4+i*.3,Math.sin(a)*1.6],[i==2?0:PI/2,a,0])}
+p.add(gBox(1.4,.5,.05),0x101010,[0,2.1,1.35]);DRG={g:p.done(),m:new T.MeshStandardMaterial({vertexColors:true,roughness:.55,metalness:.35,emissive:0x0c3010}),gm:new T.MeshBasicMaterial({color:0x50ff70,transparent:true,opacity:.35,blending:T.AdditiveBlending,depthWrite:false}),gg:new T.CircleGeometry(13,32).rotateX(-PI/2)}}
+const g=new T.Group(),m=new T.Mesh(DRG.g,DRG.m),gl=new T.Mesh(DRG.gg,DRG.gm.clone());m.castShadow=true;gl.position.y=.9;g.add(m,gl);scene.add(g);const d={g,gl,on:1,t:0,sd:R()*9};placeDrum(d);return d}
+function placeDrum(d){d.x=rr(-1150,1150);d.z=rr(-1560,-1110);d.on=1;d.g.visible=true}
+function mkTrawler(){if(!TWG){const L=20,h=hullGeo(L,6,2.4,1.6),c=h.attributes.color,P=h.attributes.position;for(let i=0;i<P.count;i++){const y=P.getY(i);col.setHex(y<-.5?0x7a2a1e:y<.15?0x14181c:0x2a5f8c);c.setXYZ(i,col.r,col.g,col.b)}
+const p=PB(),W=0xe8e4da;p.add(gBox(4.4,2.4,4),W,[0,3.6,2.5]);p.add(gBox(4.5,.7,4.1),0x1a2028,[0,4.1,2.5]);p.add(gBox(4.8,.25,4.6),0xc03020,[0,4.95,2.5]);p.add(gBox(5.2,.2,10),0x6a6a60,[0,2.5,-3.5]);
+p.add(gCyl(.16,.2,8,6),0xd8d8d8,[0,7,3.6]);p.add(gBox(2.6,.12,.12),0xd8d8d8,[0,9.2,3.6]);for(const s of[-1,1]){p.add(gCyl(.1,.1,9,5),0xd88a20,[s*3.5,5.5,-1],[0,0,s*.75]);p.add(gBox(.2,4.2,.2),0xe07a18,[s*2.4,4.6,-8.6])}
+p.add(gBox(5,.25,.25),0xe07a18,[0,6.7,-8.6]);p.add(gCyl(1.2,1.2,3.6,12),0x2a7a48,[0,3.6,-5],[0,0,PI/2]);for(let i=0;i<5;i++)p.add(gSph(.45,8,6),i%2?0xff7020:0xf0f0f0,[rr(-2,2),2.9,rr(-7,-2)]);
+TWG={h,s:p.done(),hm:new T.MeshStandardMaterial({vertexColors:true,roughness:.7,metalness:.2}),sm:new T.MeshStandardMaterial({vertexColors:true,roughness:.6,metalness:.25}),lm:new T.MeshBasicMaterial({color:0xfff0c0})}}
+const g=new T.Group(),hl=new T.Mesh(TWG.h,TWG.hm),sp=new T.Mesh(TWG.s,TWG.sm),lt=new T.Mesh(gSph(.35,6,4),TWG.lm);lt.position.set(0,11,3.6);hl.castShadow=sp.castShadow=true;g.add(hl,sp,lt);scene.add(g);
+const b={g,x:rr(-1100,1100),z:rr(-1550,-1120),yaw:R()*6.28,ty:R()*6.28,sd:R()*9,sk:0,st:0};g.position.set(b.x,0,b.z);return b}
+function f1Upd(dt){if(!G.dr.length&&!G.tw.length)return;const k=G.k,t=G.t,inW=k.z<-1030;
+for(const d of G.dr){if(!d.on){d.t-=dt;if(d.t<=0&&k.f==1)placeDrum(d);continue}if(k.f>1){d.on=0;d.g.visible=false;d.t=1e9;continue}
+d.g.position.set(d.x,-.6+Math.sin(t*1.3+d.sd)*.35,d.z);d.g.rotation.set(Math.sin(t*.9+d.sd)*.12,t*.1+d.sd,Math.cos(t*.7+d.sd)*.1);d.gl.material.opacity=.25+.15*Math.sin(t*3+d.sd);
+if(R()<dt*3)FX.emit(d.x+rr(-6,6),0,d.z+rr(-6,6),rr(-1,1),rr(3,7),rr(-1,1),rr(.6,1.2),1.2,2.5,.3,1,.4,2,0);
+if(side&&Math.hypot(d.x-k.x,d.z-k.z)<k.sc*1.4+8){d.on=0;d.g.visible=false;d.t=rr(18,30);k.xp+=12;k.hp=Math.min(k.mh,k.hp+k.mh*.08);for(let i=0;i<30;i++)FX.emit(d.x,1,d.z,rr(-15,15),rr(8,28),rr(-15,15),rr(.5,1),2,4,.3,1,.45,20,0);flash(TV.set(d.x,4,d.z),40,.15,0x50ff70);splash(d.x,d.z,8,6);say('Radioactive waste consumed | +XP +HP',2500)}}
+for(const b of G.tw){const g=b.g;if(b.sk){b.st+=dt;g.position.y=-b.st*.9;g.rotation.z=Math.min(1.3,b.st*.5)*b.sk;if(R()<dt*6)splash(b.x+rr(-5,5),b.z+rr(-5,5),3,1);if(b.st>14){b.sk=0;b.st=0;b.x=(R()<.5?-1:1)*1250;b.z=rr(-1550,-1150);g.rotation.z=0}continue}
+const dk=Math.hypot(b.x-k.x,b.z-k.z),fl=inW&&dk<110;let sp=fl?13:5;
+if(fl)b.ty=Math.atan2(b.x-k.x,b.z-k.z);else if(R()<dt*.15)b.ty+=rr(-1.2,1.2);if(b.z>-1110)b.ty=PI+rr(-.4,.4);if(b.z<-1580)b.ty=rr(-.4,.4);if(Math.abs(b.x)>1250)b.ty=b.x>0?-PI/2:PI/2;
+b.yaw+=wrap(b.ty-b.yaw)*Math.min(1,dt*.8);b.x+=Math.sin(b.yaw)*sp*dt;b.z+=Math.cos(b.yaw)*sp*dt;
+g.position.set(b.x,Math.sin(t*1.1+b.sd)*.35,b.z);g.rotation.set(Math.sin(t*.8+b.sd)*.04,b.yaw,Math.sin(t*1.2+b.sd)*.07);if(R()<dt*(fl?10:3))splash(b.x-Math.sin(b.yaw)*9,b.z-Math.cos(b.yaw)*9,2.5,1);
+if(inW&&(dk<k.sc*.9+8||(k.sw>0&&dk<k.sc*1.7+10)||(k.dash&&dk<k.sc*1.2+9))){b.sk=R()<.5?-1:1;b.st=0;splash(b.x,b.z,10,10);boom(b.x,2,b.z,8,[.9,.9,1]);if(side){k.xp+=k.f==1?10:3;if(k.f==1&&!G.det){G.al=Math.min(100,G.al+16)}say('Fishing trawler capsized'+(k.f==1?' | +XP':''),2000)}}}
+if(side&&k.f==1&&!G.det){let a=0;for(const u of G.u)if(u.t=='ship'){const d=Math.hypot(u.x-k.x,u.z-k.z);if(d<280)a+=(1-d/280)*(k.dash?34:10)}
+G.al=a?Math.min(100,G.al+a*dt):Math.max(0,G.al-6*dt);if(G.al>=100){G.det=true;say('Naval sonar lock! Military alerted')}}}
 let lt=0;function loop(t){requestAnimationFrame(loop);const r=Math.min((t-lt)/1000,.05);lt=t;if(!G)return;G.rd=r;if(!G.pause&&!G.over)upd(r*G.sp);ren.render(scene,cam)}
 requestAnimationFrame(loop);home();
 </script></body></html>
